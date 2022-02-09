@@ -3,7 +3,6 @@
 Needed environment:
 - `HOURGLASS_DATABASE_HOST` points to postgres server hostname/IP
 - `SECRET_KEY_BASE`
-- `RAILS_ENV`: `production`
 - `BOTTLENOSE_URL`
 - `BOTTLENOSE_APP_ID`
 - `BOTTLENOSE_APP_SECRET`
