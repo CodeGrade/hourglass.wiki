@@ -4,6 +4,12 @@ upstream hg {
         server rocky2;
 }
 
+upstream websocket {
+        ip_hash;
+        server rocky1;
+        server rocky2;
+}
+
 server {
         location / {
                 proxy_pass http://hg;
@@ -12,6 +18,15 @@ server {
                 proxy_redirect off;
                 proxy_buffering off;
         }
+        location /cable {
+                proxy_pass http://websocket;
+                proxy_http_version 1.1;
+                proxy_set_header Upgrade $http_upgrade;
+                proxy_set_header Connection "Upgrade";
+                proxy_set_header Host $http_host;
+                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                proxy_redirect off;
+                proxy_buffering off;
+        }
 }
 ```
-- [ ] add special `location` block for `/cable` that points at redis, and configure rails to use redis: https://www.nginx.com/blog/websocket-nginx
