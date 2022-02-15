@@ -1,7 +1,3 @@
-# Websocket loadbalancing
-
-https://www.nginx.com/blog/websocket-nginx
-
 ```nginx
 upstream hg {
         server rocky1;
@@ -18,3 +14,4 @@ server {
         }
 }
 ```
+- [ ] add special location for `/cable`: https://www.nginx.com/blog/websocket-nginx
