@@ -14,4 +14,4 @@ server {
         }
 }
 ```
-- [ ] add special location for `/cable`: https://www.nginx.com/blog/websocket-nginx
+- [ ] add special `location` block for `/cable`: https://www.nginx.com/blog/websocket-nginx
