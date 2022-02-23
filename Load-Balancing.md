@@ -5,7 +5,7 @@ upstream hg {
 }
 
 upstream websocket {
-        ip_hash;
+        hash $binary_remote_addr;
         server rocky1;
         server rocky2;
 }
