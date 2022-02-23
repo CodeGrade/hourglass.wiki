@@ -30,3 +30,6 @@ server {
         }
 }
 ```
+
+
+`hash $binary_remote_addr` from https://www.nginx.com/blog/avoiding-top-10-nginx-configuration-mistakes/#ip_hash
